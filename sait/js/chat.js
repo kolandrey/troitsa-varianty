@@ -1,10 +1,11 @@
 // Помощник прихода: отвечает на частые вопросы и принимает обращение к настоятелю.
 (() => {
   /* Куда уходят обращения.
-     endpoint пустой → у посетителя откроется почта с готовым письмом на EMAIL.
-     Когда появится приёмник (Telegram-бот батюшки или таблица), впишите сюда его адрес:
-     обращение уйдёт POST-запросом в JSON { name, contact, topic, text, page }. */
-  const CONFIG = { endpoint: '', email: 't1810@bk.ru' };
+     endpoint — адрес веб-приложения Google Apps Script (telegram/obrashcheniya.gs),
+     оно пересылает обращение батюшке в Telegram. Адрес можно задать и в
+     <body data-feedback="…"> на странице.
+     Если адреса нет или отправка не удалась, у посетителя откроется почта с готовым письмом. */
+  const CONFIG = { endpoint: document.body.dataset.feedback || '', email: 't1810@bk.ru' };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const route = 'https://yandex.ru/maps/?rtext=~58.498249%2C40.706132&rtt=auto';
@@ -105,7 +106,13 @@
       const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Отправляем…';
       let ok = false;
       if (CONFIG.endpoint) {
-        try { const r = await fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(msg) }); ok = r.ok; } catch { ok = false; }
+        // без заголовка Content-Type: так Apps Script принимает запрос с чужого сайта без предварительной проверки (CORS)
+        try {
+          const r = await fetch(CONFIG.endpoint, { method: 'POST', body: JSON.stringify(msg) });
+          const res = await r.json().catch(() => ({}));
+          ok = r.ok && res.ok === true;
+          if (res.error === 'limit') { f.remove(); return botSay('Сейчас приходит слишком много сообщений. Попробуйте, пожалуйста, через час или напишите на почту ' + CONFIG.email + '.', main); }
+        } catch { ok = false; }
       }
       f.remove();
       if (ok) {
