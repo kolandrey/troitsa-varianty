@@ -1,6 +1,8 @@
 // Звонница из 7 колоколов: рисует колокола в [data-bells], звонит по нажатию и кнопками звона.
 (() => {
   const W = [6, 15, 66, 312, 104, 20, 8];
+  // висят слева направо от меньшего к большему (номера колоколов и звоны не меняются)
+  const ORDER = W.map((w, i) => i).sort((a, b) => W[a] - W[b]);
   const st = document.createElement('style');
   st.textContent = `.bl{cursor:pointer;-webkit-tap-highlight-color:transparent}.bl svg{transform-origin:50% 0;transition:filter .3s}.bl:hover svg{filter:brightness(1.12)}
   .bl.ring svg{animation:blSwing .9s cubic-bezier(.3,.7,.4,1)}@keyframes blSwing{15%{rotate:14deg}40%{rotate:-9deg}62%{rotate:5deg}80%{rotate:-2deg}100%{rotate:0deg}}`;
@@ -8,7 +10,7 @@
   const boxes = [...document.querySelectorAll('[data-bells]')];
   boxes.forEach(box => {
     const k = +box.dataset.k || 26;
-    box.innerHTML = W.map((w, i) => {
+    box.innerHTML = ORDER.map(i => { const w = W[i];
       const c = Math.cbrt(w), wd = k * c, rope = (7 - c) * k * .6 + 10;
       return `<div class="bl" data-i="${i}" title="Позвонить"><i style="height:${rope}px"></i><svg width="${wd}" viewBox="0 0 100 112"><defs><linearGradient id="b${i}" x1="0" x2="1"><stop offset="0" stop-color="var(--b1)"/><stop offset=".32" stop-color="var(--b2)"/><stop offset=".58" stop-color="var(--b3)"/><stop offset="1" stop-color="var(--b4)"/></linearGradient></defs><path d="M43 3h14v10H43z" fill="var(--b4)"/><path d="M50 12C31 14 25 40 23 70C22 84 17 92 7 100H93C83 92 78 84 77 70C75 40 69 14 50 12Z" fill="url(#b${i})"/><path d="M9 98H91" stroke="var(--b2)" stroke-width="1.6" opacity=".7"/><path d="M27 72H73M30 64H70" stroke="var(--b4)" stroke-width="1" opacity=".5"/><circle cx="50" cy="104" r="5.5" fill="var(--b4)"/></svg></div>`;
     }).join('');

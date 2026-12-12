@@ -55,4 +55,4 @@ const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;const rs=()=
 const N=W<800?110:240,fl=Array.from({length:N},()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z,r:.6+z*2.6,v:.3+z*1.3,p:Math.random()*6}});
 let mx=0;addEventListener('pointermove',e=>mx=(e.clientX/W-.5));
 const loop=t=>{t/=1000;x.clearRect(0,0,W,H);for(const f of fl){f.y+=f.v;f.x+=Math.sin(t*.8+f.p)*.4*f.z+mx*f.z*1.5+.15;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;x.fillStyle=`rgba(255,255,255,${.25+f.z*.6})`;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}requestAnimationFrame(loop)};requestAnimationFrame(loop);
-</script><script src="nav.js"></script></body></html>
+</script><script src="nav.js?v=2"></script></body></html>

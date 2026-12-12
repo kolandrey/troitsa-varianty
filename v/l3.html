@@ -75,4 +75,4 @@ const loop=t=>{t/=1000;x.clearRect(0,0,W,H);for(const a of st){const o=.25+.75*M
  if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.6+W*.3,y:Math.random()*H*.3,l:0};
  if(shoot){shoot.l+=14;const g=x.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.l,shoot.y+shoot.l*.4);g.addColorStop(0,'rgba(255,240,200,.9)');g.addColorStop(1,'rgba(255,240,200,0)');x.strokeStyle=g;x.lineWidth=1.2;x.beginPath();x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x-Math.min(shoot.l,160),shoot.y+Math.min(shoot.l,160)*.4);x.stroke();shoot.x+=10;shoot.y-=4;if(shoot.l>400)shoot=null}
  requestAnimationFrame(loop)};requestAnimationFrame(loop);
-</script><script src="nav.js"></script></body></html>
+</script><script src="nav.js?v=2"></script></body></html>
