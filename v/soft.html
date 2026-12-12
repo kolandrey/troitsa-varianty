@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Вариант Д — мягкий</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@400;500;600&family=Comfortaa:wght@500;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 1 — тёплая терракота и шалфей */
+body.t1{--paper:#f7f1e6;--ink:#2d2a24;--acc:#d9825b;--acc2:#e9b48f;--band:#e3ebdf;--bandInk:#2f3b2e;--beam:#d9825b;--line:rgba(45,42,36,.18);--ph:sepia(.15) saturate(1.05) brightness(1.03);--bigW:600;--big:'Unbounded'}
+/* 2 — пастель: коралл и небо */
+body.t2{--paper:#fbf6f2;--ink:#33303a;--acc:#e88f7a;--acc2:#f3c3b5;--band:#e6eef6;--bandInk:#2b3a4f;--beam:#7d9cc4;--line:rgba(51,48,58,.15);--ph:saturate(1.1) brightness(1.05);--bigW:700;--big:'Comfortaa'}
+/* 3 — охра и мёд */
+body.t3{--paper:#f6efdf;--ink:#3a2f22;--acc:#c98f2e;--acc2:#e8c77d;--band:#5b4a36;--bandInk:#f6efdf;--beam:#e8c77d;--line:rgba(58,47,34,.2);--ph:sepia(.3) saturate(1.1);--bigW:500;--big:'Unbounded'}
+:root{--b1:#6b4512;--b2:#f5d690;--b3:#c48a2a;--b4:#4a300a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.6 Manrope,sans-serif}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 48px;border-bottom:1px solid var(--line)}
+header .d{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+header b{font:var(--bigW) 30px var(--big);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+header b::before{content:"✥";color:var(--acc);font-size:22px}
+header nav{justify-self:end}header nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:22px;font-size:14px}
+.bar{display:flex;gap:12px;padding:12px 48px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.bar span{background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 1px 0 var(--line)}
+.bar span:first-child{background:var(--acc2);color:var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:1.25fr 1fr .85fr;border-bottom:1px solid var(--line)}
+.grid>div{padding:36px 32px;border-right:1px solid var(--line)}.grid>div:last-child{border:0}
+.big{font:var(--bigW) 220px/0.85 var(--big);letter-spacing:-.05em;color:var(--acc);margin:0 0 10px -8px}
+h1{font:700 50px/1.08 'PT Serif';margin:14px 0 18px}
+.dek{font:italic 400 21px/1.55 'PT Serif';opacity:.85}
+.ph{height:520px;background:url(../img/hram.webp) center/cover;filter:var(--ph);border-radius:18px}
+.cap{font-size:12px;margin-top:10px;opacity:.7}
+.col h3{font:var(--bigW) 13px var(--big);text-transform:uppercase;letter-spacing:.04em;border-top:3px solid var(--acc);padding-top:12px;margin:0 0 10px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item small{color:var(--acc);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.item b{display:block;font:700 18px/1.3 'PT Serif';margin-top:4px}
+.mini{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center}.mini img{width:86px;height:64px;object-fit:cover;border-radius:10px;filter:var(--ph)}
+.bells{padding:70px 48px 80px;display:grid;grid-template-columns:380px 1fr;gap:50px;align-items:center;background:var(--band);color:var(--bandInk)}
+.bells h2{font:var(--bigW) 60px/1 var(--big);letter-spacing:-.02em;margin:0 0 20px}
+.bells h2 span{color:var(--acc)}
+.bells p{font:italic 400 19px/1.5 'PT Serif';opacity:.85}
+[data-bells]{display:flex;justify-content:center;align-items:flex-start;gap:20px;border-top:6px solid var(--beam);border-radius:3px}
+.bl{display:flex;flex-direction:column;align-items:center}.bl i{width:2px;background:var(--beam);opacity:.6}
+.bl svg{filter:drop-shadow(0 12px 14px rgba(0,0,0,.18))}
+.row{display:flex;gap:10px;margin-top:26px}
+.row a{padding:12px 20px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px}
+.row a:first-child{background:var(--acc);border-color:var(--acc);color:#fff}
+</style></head><body>
+<header><div class="d">Ярославская обл. · Любимский р-н</div><b>Троица</b><nav><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Приход</a><a href="#">Контакты</a></nav></header>
+<div class="bar"><span>Ближайший праздник: 19 декабря, Никола зимний</span><span>Настоятель: иеромонах Михаил (Савин)</span><span>+7 903 825-06-29</span></div>
+<section class="grid">
+  <div><div class="big">1810</div><h1>Храм, который построило всё село</h1><p class="dek">Кирпич обжигали тут же, а большой колокол в 312 пудов отлили прямо на сельской площади. История Троицы-Закулжья по летописи протоиерея Адриана Милкова.</p></div>
+  <div><div class="ph"></div><div class="cap">Колокольня Троицкого храма</div></div>
+  <div class="col"><h3>Жизнь прихода</h3>
+    <div class="item mini"><img src="../img/vstrechi-2.webp" alt=""><div><small>Фестиваль</small><b>«Троицкие встречи» собрали полный зал</b></div></div>
+    <div class="item mini"><img src="../img/fotovystavka.webp" alt=""><div><small>Фотоконкурс</small><b>Итоги первой фотовыставки</b></div></div>
+    <div class="item mini"><img src="../img/blagochinie.webp" alt=""><div><small>Благочиние</small><b>«Троицкие встречи» в Любимском благочинии</b></div></div>
+    <div class="item"><small>Летопись</small><b>Как Малюта Скуратов дал имя Починку</b></div>
+  </div>
+</section>
+<section class="bells"><div><h2>Семь<br><span>колоколов</span></h2><p>«Маленькие дискантики даже не поспевали за гармонично настроенными октавой и тенором». Позвоните сами.</p><div class="row"><a href="#">Красный звон</a><a href="#">Благовест</a><a href="#">Перебор</a></div></div>
+<div><div data-bells data-k="22"></div></div></section>
+<script>document.body.className='t'+(new URLSearchParams(location.search).get('t')||'1')</script>
+<script src="bells.js"></script><script src="nav.js"></script></body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Вариант Б — Светлый современный</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1f6b47;--g2:#e8f2ec;--ink:#0f1a14;--mute:#5d6b63;--gold:#d39a2c;--b1:#6b4512;--b2:#f5d690;--b3:#c48a2a;--b4:#4a300a}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.6 Manrope,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:22px 48px}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:800;font-size:19px}
+.logo img{width:46px;height:46px;border-radius:50%}
+nav{display:flex;gap:4px;background:#f3f5f4;border-radius:999px;padding:5px}
+nav a{padding:9px 18px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+nav a.on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.call{margin-left:14px;background:var(--g);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:30px 48px 0}
+.l{padding:60px 10px 0 0}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--g2);color:var(--g);font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px}
+h1{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.04em;margin:22px 0 22px}
+h1 span{color:var(--g)}
+.lead{color:var(--mute);font-size:18px;max-width:520px}
+.btns{display:flex;gap:12px;margin-top:30px}
+.btn{background:var(--ink);color:#fff;padding:16px 26px;border-radius:16px;text-decoration:none;font-weight:700}
+.btn.l2{background:#f3f5f4;color:var(--ink)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.card{border:1px solid #e6ebe8;border-radius:22px;padding:20px 22px}
+.card small{color:var(--mute);font-size:13px;font-weight:600}
+.card b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.card .cd{display:flex;gap:8px;margin-top:10px}.card .cd span{background:var(--g2);color:var(--g);border-radius:10px;padding:6px 10px;font-weight:800;font-size:15px}
+.ph{position:relative;border-radius:36px;overflow:hidden;height:700px;background:url(../img/hram.webp) center/cover}
+.ph::before{content:"";position:absolute;inset:0;backdrop-filter:blur(30px) saturate(1.3);background:rgba(255,255,255,.1)}
+.ph img{position:absolute;left:50%;top:50%;height:92%;transform:translate(-50%,-50%);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ph .tag{position:absolute;left:24px;bottom:24px;background:rgba(255,255,255,.92);border-radius:16px;padding:12px 16px;font-weight:700;font-size:14px}
+.ph .tag small{display:block;color:var(--mute);font-weight:600;font-size:12px}
+.bells{margin:80px 48px;background:var(--g2);border-radius:40px;padding:70px 40px 60px;text-align:center}
+.bells h2{font-size:52px;font-weight:800;letter-spacing:-.03em;margin:16px 0 10px}
+.bells p{color:var(--mute);max-width:560px;margin:0 auto 46px}
+.belfry{background:#fff;border-radius:28px;padding:0 20px 40px;max-width:920px;margin:0 auto;box-shadow:0 20px 50px -30px rgba(31,107,71,.5)}
+.beam{height:10px;border-radius:0 0 6px 6px;background:var(--g);margin:0 40px}
+[data-bells]{display:flex;justify-content:center;align-items:flex-start;gap:20px}
+.bl{display:flex;flex-direction:column;align-items:center}.bl i{width:2px;background:#9db7a7}
+.row{display:flex;gap:10px;justify-content:center;margin-top:34px}
+.row a{background:#fff;color:var(--ink);padding:13px 22px;border-radius:14px;text-decoration:none;font-weight:700}
+.row a:first-child{background:var(--g);color:#fff}
+</style></head><body>
+<header><div class="logo"><img src="../img/logo.webp" alt="">Троицкий храм</div>
+<nav><a class="on" href="#">Главная</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Новости</a><a href="#">Контакты</a></nav>
+<a class="call" href="#">Позвонить</a></header>
+<section class="hero">
+  <div class="l">
+    <span class="chip">● Любимский район, Ярославская область</span>
+    <h1>Храм Троицы<br>в селе <span>Троица</span></h1>
+    <p class="lead">Храм Живоначальной Троицы, построенный всем приходом в 1810 году. Двести лет над сельской площадью.</p>
+    <div class="btns"><a class="btn" href="#">Летопись храма</a><a class="btn l2" href="#">Как добраться →</a></div>
+    <div class="cards">
+      <div class="card"><small>Ближайший праздник</small><b>Никола зимний, 19 дек</b><div class="cd"><span>6 дн</span><span>18 ч</span><span>59 мин</span></div></div>
+      <div class="card"><small>Настоятель</small><b>иеромонах Михаил</b><small>+7 903 825-06-29</small></div>
+    </div>
+  </div>
+  <div class="ph"><img src="../img/hram.webp" alt=""><div class="tag"><small>Построен</small>1810 год</div></div>
+</section>
+<section class="bells">
+  <span class="chip">🔔 Звонница</span>
+  <h2>Позвоните в колокола</h2>
+  <p>Семь колоколов, как на колокольне Троицкого храма до революции. Нажмите на любой или включите звон.</p>
+  <div class="belfry"><div class="beam"></div><div data-bells data-k="24"></div></div>
+  <div class="row"><a href="#">▶ Красный звон</a><a href="#">Благовест</a><a href="#">Перебор</a></div>
+</section>
+<script src="bells.js"></script>
+<script src="nav.js"></script></body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Живой вариант 4 — Зимний вечер</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#0a0d12;color:#fff;font:400 15px/1.7 Inter,sans-serif;overflow:hidden}
+.ph{position:fixed;inset:-6%;background:url(../img/hram.webp) 62% 30%/cover;filter:brightness(.62) saturate(.7) contrast(1.05) blur(1px);animation:kb 34s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,1.5%)}}
+.tint{position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,34,58,.55),rgba(10,13,18,.15) 40%,rgba(10,13,18,.9)),linear-gradient(90deg,rgba(10,13,18,.85),transparent 65%)}
+.beam{position:fixed;top:-20%;width:26vw;height:150%;background:linear-gradient(180deg,rgba(255,226,170,.22),rgba(255,226,170,0) 75%);filter:blur(18px);mix-blend-mode:screen;transform-origin:50% 0;pointer-events:none}
+.b1{left:52%;rotate:18deg;animation:beam 11s ease-in-out infinite}
+.b2{left:64%;width:12vw;rotate:24deg;animation:beam 14s 3s ease-in-out infinite}
+.b3{left:72%;width:18vw;rotate:12deg;animation:beam 17s 6s ease-in-out infinite}
+@keyframes beam{0%,100%{opacity:.25;translate:0}50%{opacity:1;translate:-3vw}}
+.fog{position:fixed;left:-20%;right:-20%;height:45vh;bottom:-12vh;background:radial-gradient(50% 50% at 30% 60%,rgba(200,210,225,.22),transparent 70%),radial-gradient(40% 45% at 75% 55%,rgba(200,210,225,.18),transparent 70%);filter:blur(20px);animation:fog 26s ease-in-out infinite alternate}
+.fog.f2{bottom:-18vh;animation-duration:38s;animation-direction:alternate-reverse;opacity:.8}
+@keyframes fog{to{transform:translateX(12%)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;padding:30px 60px;z-index:5;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+header b{font:500 20px 'Playfair Display';letter-spacing:.02em;text-transform:none;margin-right:auto}
+nav a{color:#d7dde6;text-decoration:none;margin-left:34px;opacity:.85}
+.in{position:fixed;left:60px;bottom:15vh;z-index:4;max-width:760px}
+.k{font-size:13px;letter-spacing:.4em;color:#e2c48a}
+h1{font:400 108px/.95 'Playfair Display';margin:18px 0 22px;letter-spacing:-.02em}
+h1 .w{display:inline-block;opacity:0;transform:translateY(30px);filter:blur(10px);animation:w 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+h1 i{color:#e2c48a}
+@keyframes w{to{opacity:1;transform:none;filter:none}}
+p{color:#c3cad4;font-size:18px;max-width:520px;opacity:0;animation:w 1.6s 1.4s forwards}
+.btns{display:flex;gap:14px;margin-top:30px;opacity:0;animation:w 1.6s 1.8s forwards}
+.btn{padding:16px 28px;border-radius:999px;background:#fff;color:#0a0d12;font-weight:600;text-decoration:none}
+.btn.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px)}
+.card{position:fixed;right:60px;bottom:15vh;z-index:4;width:300px;padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);opacity:0;animation:w 1.6s 2.2s forwards}
+.card small{color:#aab3bf;font-size:12px}.card b{display:block;font:400 26px/1.2 'Playfair Display';margin:4px 0 12px}
+.cd{display:flex;gap:8px}.cd div{flex:1;text-align:center;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 0}.cd strong{display:block;font:500 24px 'Playfair Display';color:#e2c48a}.cd span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#aab3bf}
+@media(max-width:900px){.in{left:24px;right:24px;bottom:22vh}h1{font-size:58px}nav,.card{display:none}header{padding:24px}}
+</style></head><body>
+<div class="ph"></div><div class="tint"></div>
+<div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+<div class="fog"></div><div class="fog f2"></div>
+<canvas id="c"></canvas>
+<header><b>Троицкий храм</b><nav><a href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Контакты</a></nav></header>
+<div class="in"><div class="k">СЕЛО ТРОИЦА · 1810</div>
+<h1 id="t"><span class="w">Свет</span> <span class="w">над</span><br><span class="w"><i>Закулжьем</i></span></h1>
+<p>Храм Живоначальной Троицы. Двести лет его колокольня стоит над сельской площадью и видна из окрестных деревень.</p>
+<div class="btns"><a class="btn" href="#">Летопись храма</a><a class="btn g" href="#">Как добраться</a></div></div>
+<div class="card"><small>Ближайший праздник</small><b>Никола зимний,<br>19 декабря</b><div class="cd" id="cd"><div><strong>6</strong><span>дн</span></div><div><strong>18</strong><span>ч</span></div><div><strong>59</strong><span>мин</span></div><div><strong>0</strong><span>сек</span></div></div></div>
+<script>
+document.querySelectorAll('#t .w').forEach((w,i)=>w.style.animationDelay=(.3+i*.25)+'s');
+// отсчёт до 19 декабря 8:00
+const tgt=new Date(new Date().getFullYear(),11,19,8).getTime();const cd=document.querySelectorAll('#cd strong');
+setInterval(()=>{let s=Math.max(0,(tgt-Date.now())/1000|0);[86400,3600,60,1].forEach((u,i)=>{cd[i].textContent=Math.floor(s/u);s%=u})},1000);
+// снег в три слоя глубины
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;const rs=()=>{const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+const N=W<800?110:240,fl=Array.from({length:N},()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z,r:.6+z*2.6,v:.3+z*1.3,p:Math.random()*6}});
+let mx=0;addEventListener('pointermove',e=>mx=(e.clientX/W-.5));
+const loop=t=>{t/=1000;x.clearRect(0,0,W,H);for(const f of fl){f.y+=f.v;f.x+=Math.sin(t*.8+f.p)*.4*f.z+mx*f.z*1.5+.15;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;x.fillStyle=`rgba(255,255,255,${.25+f.z*.6})`;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+</script><script src="nav.js"></script></body></html>

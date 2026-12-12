@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Вариант В — Торжественная классика</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ruslan+Display&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#4a0f18;--red2:#2e070d;--gold:#d6ad5c;--gold2:#f1d89a;--cream:#f6ecd8;--b1:#6b4512;--b2:#f5d690;--b3:#c48a2a;--b4:#3a2508}
+*{box-sizing:border-box}body{margin:0;background:var(--red2);color:var(--cream);font:500 16px/1.7 Manrope,sans-serif}
+.pat{background-color:var(--red);background-image:radial-gradient(circle at 50% 50%,rgba(214,173,92,.10) 2px,transparent 2.5px),linear-gradient(45deg,rgba(214,173,92,.05) 25%,transparent 25%,transparent 75%,rgba(214,173,92,.05) 75%);background-size:28px 28px,56px 56px}
+header{display:flex;align-items:center;padding:24px 56px;border-bottom:1px solid rgba(214,173,92,.35)}
+.logo{display:flex;gap:14px;align-items:center;margin-right:auto;font:600 24px 'Cormorant Garamond';color:var(--gold2)}
+.logo img{width:50px;border-radius:50%;border:2px solid var(--gold)}
+nav a{color:var(--cream);text-decoration:none;font:500 19px 'Cormorant Garamond';margin-left:30px}
+nav a.on{color:var(--gold2)}
+.orn{height:22px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22'%3E%3Cpath d='M0 11h12l8-8 8 8h12M20 3v16M14 11l6 6 6-6' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center/40px 22px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22'%3E%3Cpath d='M0 11h12l8-8 8 8h12M20 3v16M14 11l6 6 6-6' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center/40px 22px}
+.hero{display:grid;grid-template-columns:1fr 440px;gap:70px;align-items:center;padding:80px 90px 90px}
+.over{font:500 13px Manrope;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h1{font:400 92px/1 'Ruslan Display';color:var(--gold2);margin:20px 0 10px;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+h2s{display:block}
+.sub{font:italic 400 34px/1.2 'Cormorant Garamond';color:var(--cream);margin-bottom:26px}
+.lead{font:400 21px/1.6 'Cormorant Garamond';color:#e6d6bb;max-width:560px}
+.btns{display:flex;gap:16px;margin-top:36px}
+.btn{padding:16px 30px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font:600 20px 'Cormorant Garamond'}
+.btn.f{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--red2);border:0}
+.frame{position:relative;padding:16px;border:1px solid var(--gold);border-radius:220px 220px 6px 6px}
+.frame::before{content:"✥";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:30px;color:var(--gold);background:var(--red);padding:0 10px}
+.frame img{display:block;width:100%;height:560px;object-fit:cover;border-radius:206px 206px 2px 2px;filter:sepia(.25) saturate(.9)}
+.fest{display:flex;gap:40px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(214,173,92,.3)}
+.fest small{display:block;font:500 12px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.fest b{font:500 24px 'Cormorant Garamond'}
+.bells{padding:90px 56px 100px;text-align:center;background:radial-gradient(60% 70% at 50% 0%,#5a1420,var(--red2))}
+.bells h2{font:400 58px 'Ruslan Display';color:var(--gold2);margin:16px 0 8px}
+.bells p{font:400 21px 'Cormorant Garamond';color:#e6d6bb;max-width:600px;margin:0 auto 50px}
+.beam{height:12px;max-width:880px;margin:0 auto;background:linear-gradient(180deg,#e9c27a,#8a6224);border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+[data-bells]{display:flex;justify-content:center;align-items:flex-start;gap:22px}
+.bl{display:flex;flex-direction:column;align-items:center}.bl i{width:2px;background:var(--gold)}
+.bl svg{filter:drop-shadow(0 12px 20px rgba(0,0,0,.6))}
+.row{display:flex;gap:16px;justify-content:center;margin-top:50px}
+.row a{border:1px solid var(--gold);color:var(--gold2);padding:13px 28px;text-decoration:none;font:600 20px 'Cormorant Garamond'}
+.row a:first-child{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--red2)}
+</style></head><body>
+<div class="pat">
+<header><div class="logo"><img src="../img/logo.webp" alt="">Троицкий храм</div>
+<nav><a class="on" href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Приход</a><a href="#">Контакты</a></nav></header>
+<div class="orn"></div>
+<section class="hero">
+  <div>
+    <div class="over">Село Троица · Любимский район</div>
+    <h1>Троицкий храм</h1>
+    <div class="sub">во имя Святой Живоначальной Троицы</div>
+    <p class="lead">Каменный храм, воздвигнутый всем приходом в 1810 году, где «и старые и юные, даже дети, находили себе работу в этой постройке».</p>
+    <div class="btns"><a class="btn f" href="#">Летопись храма</a><a class="btn" href="#">Как добраться</a></div>
+    <div class="fest"><div><small>Ближайший праздник</small><b>19 декабря · Никола зимний</b></div><div><small>Настоятель</small><b>иеромонах Михаил (Савин)</b></div></div>
+  </div>
+  <div class="frame"><img src="../img/hram.webp" alt=""></div>
+</section>
+<div class="orn"></div>
+</div>
+<section class="bells">
+  <div class="over">Звонница</div>
+  <h2>Колокола Троицы</h2>
+  <p>Семь колоколов, большой в 312 пудов 18 фунтов. Коснитесь колокола, чтобы услышать его голос.</p>
+  <div class="beam"></div><div data-bells data-k="24"></div>
+  <div class="row"><a href="#">Красный звон</a><a href="#">Благовест</a><a href="#">Перебор</a></div>
+</section>
+<script src="bells.js"></script>
+<script src="nav.js"></script></body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Живой вариант 3 — Золотая линия</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(80% 90% at 70% 20%,#17407f 0%,#0c2552 45%,#06132e 100%);color:#e9eefa;font:400 15px/1.7 Manrope,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;padding:30px 60px;z-index:5}
+.logo{margin-right:auto;font:600 24px 'Cormorant SC';color:#f4d999;letter-spacing:.05em}
+nav a{color:#bcc8e4;text-decoration:none;margin-left:32px;font:500 18px 'Cormorant SC';letter-spacing:.08em}
+.in{position:fixed;left:60px;top:50%;transform:translateY(-50%);z-index:4;max-width:560px}
+.k{font-size:12px;letter-spacing:.36em;color:#e0b45e;opacity:0;animation:up 1.4s .4s forwards}
+h1{font:600 92px/1 'Cormorant SC';margin:18px 0 14px;color:#f7dc9a;letter-spacing:.02em;opacity:0;animation:up 1.6s .8s forwards;text-shadow:0 0 40px rgba(224,180,94,.3)}
+.sub{font:italic 300 28px 'Cormorant Garamond';color:#c9d4ee;opacity:0;animation:up 1.6s 1.3s forwards}
+.btns{display:flex;gap:14px;margin-top:36px;opacity:0;animation:up 1.4s 4.6s forwards}
+.btn{padding:15px 28px;border:1px solid #e0b45e;color:#f7dc9a;text-decoration:none;font:600 18px 'Cormorant SC';letter-spacing:.08em}
+.btn.f{background:#e0b45e;color:#06132e}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.art{position:fixed;right:4%;bottom:0;width:min(58vw,880px);height:92vh;z-index:2}
+.art svg{width:100%;height:100%;overflow:visible}
+.d{fill:none;stroke:#f1cf85;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.3,1) forwards;filter:drop-shadow(0 0 3px rgba(241,207,133,.6))}
+@keyframes draw{to{stroke-dashoffset:0}}
+.d.dome{fill:url(#gold);fill-opacity:0;animation:draw 1.8s cubic-bezier(.6,0,.3,1) forwards,fill 2s forwards}
+@keyframes fill{to{fill-opacity:1}}
+.cross{opacity:0;animation:fill2 1.2s 4.6s forwards,glint 5s 6s ease-in-out infinite}
+@keyframes fill2{to{opacity:1}}
+@keyframes glint{0%,80%,100%{filter:none}88%{filter:brightness(1.8) drop-shadow(0 0 8px #fff6c8)}}
+.win{fill:#ffd98a;opacity:0;animation:winOn 1.5s forwards}
+@keyframes winOn{to{opacity:.85}}
+.rays{transform-origin:715px 250px;opacity:0;animation:spin 90s linear infinite,fill2 3s 3.5s forwards}
+@keyframes spin{to{rotate:360deg}}
+.facts{position:fixed;left:60px;bottom:36px;display:flex;gap:56px;z-index:4;opacity:0;animation:up 1.4s 5s forwards}
+.facts small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8ea0c8}
+.facts b{font:400 22px 'Cormorant Garamond'}
+@media(max-width:900px){.art{right:-10%;width:120vw;height:60vh;opacity:.6}.in{left:24px;right:24px;top:110px;transform:none}h1{font-size:56px}nav,.facts{display:none}header{padding:24px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<header><div class="logo">✥ Троицкий храм</div><nav><a href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Контакты</a></nav></header>
+<div class="in"><div class="k">СЕЛО ТРОИЦА · С 1810 ГОДА</div><h1>Троицкий храм</h1><div class="sub">во имя Святой Живоначальной Троицы</div>
+<div class="btns"><a class="btn f" href="#">Летопись храма</a><a class="btn" href="#">Как добраться</a></div></div>
+<div class="art"><svg viewBox="480 60 480 400" preserveAspectRatio="xMidYMax meet" id="art"></svg></div>
+<div class="facts"><div><small>Ближайший праздник</small><b>19 декабря · Никола зимний</b></div><div><small>Настоятель</small><b>иеромонах Михаил (Савин)</b></div></div>
+<script>
+const on=(cx,b,w,h)=>`M${cx-w/2} ${b}C${cx-w/2-w*.18} ${b-h*.45} ${cx-w*.08} ${b-h*.72} ${cx} ${b-h}C${cx+w*.08} ${b-h*.72} ${cx+w/2+w*.18} ${b-h*.45} ${cx+w/2} ${b}Z`;
+const R=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`;
+const A=(x,y,w,h)=>`M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}`; // арочное окно
+const X=(x,y,s=1)=>`M${x} ${y}v${-26*s}M${x-7*s} ${y-19*s}h${14*s}M${x-5*s} ${y-7*s}l${10*s} ${-4*s}`;
+// контуры храма: колокольня, трапезная, четверик, апсида, барабаны
+const lines=[
+ 'M470 432H980',
+ R(572,330,56,102),R(566,324,68,8),R(579,262,42,62),R(574,256,52,7),R(584,206,32,50),R(580,201,40,6),R(589,186,22,16),'M600 112L589 187H611Z',
+ A(590,344,20,40),A(592,214,16,30),A(587,272,26,40),
+ R(628,360,46,72),'M626 361L651 345L676 361',A(643,380,14,26),
+ R(674,318,150,114),'M666 320L749 291L832 320',A(686,364,16,36),A(708,364,16,36),A(778,364,16,36),A(800,364,16,36),A(733,384,32,48),
+ 'M674 350H824','M690 318V432M808 318V432',
+ R(824,350,38,82),'M824 351Q862 336 862 352',A(835,372,14,26),
+ R(730,246,38,50),R(726,242,46,6),A(741,256,16,28),
+ R(686,286,16,26),R(796,286,16,26),
+];
+let s=`<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f1c55e"/><stop offset="1" stop-color="#a86f17"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#f7dc9a" stop-opacity=".35"/><stop offset="1" stop-color="#f7dc9a" stop-opacity="0"/></radialGradient></defs>
+<g class="rays">${Array.from({length:36},(_,i)=>`<line x1="715" y1="250" x2="${715+Math.cos(i/36*6.283)*420}" y2="${250+Math.sin(i/36*6.283)*420}" stroke="#f7dc9a" stroke-opacity="${i%2?.06:.12}" stroke-width="${i%3?1:2}"/>`).join('')}</g>
+<circle cx="745" cy="230" r="170" fill="url(#halo)"/>`;
+lines.forEach((d,i)=>s+=`<path class="d" pathLength="1" d="${d}" style="animation-delay:${(.2+i*.09).toFixed(2)}s"/>`);
+s+=`<path class="d dome" pathLength="1" d="${on(749,243,52,58)}" style="animation-delay:2.6s,4s"/><path class="d dome" pathLength="1" d="${on(694,287,24,30)}" style="animation-delay:2.8s,4.2s"/><path class="d dome" pathLength="1" d="${on(804,287,24,30)}" style="animation-delay:2.9s,4.3s"/>`;
+s+=`<g class="cross" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="${X(749,185)}"/><path d="${X(694,257,.6)}"/><path d="${X(804,257,.6)}"/><path d="${X(600,108,.75)}"/></g>`;
+[[694,368],[716,368],[786,368],[808,368],[749,262],[600,220],[600,352]].forEach(([x,y],i)=>s+=`<circle class="win" cx="${x}" cy="${y+8}" r="3" style="animation-delay:${5+i*.25}s"/>`);
+document.getElementById('art').innerHTML=s;
+// мерцающие звёзды
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;const rs=()=>{const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+const st=Array.from({length:180},()=>({x:Math.random(),y:Math.random()*.8,r:Math.random()*1.3+.2,p:Math.random()*6,s:.5+Math.random()*2}));
+let shoot=null;
+const loop=t=>{t/=1000;x.clearRect(0,0,W,H);for(const a of st){const o=.25+.75*Math.abs(Math.sin(t*a.s*.5+a.p));x.fillStyle=`rgba(${a.r>1?'255,230,170':'220,230,255'},${o})`;x.beginPath();x.arc(a.x*W,a.y*H,a.r,0,7);x.fill()}
+ if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.6+W*.3,y:Math.random()*H*.3,l:0};
+ if(shoot){shoot.l+=14;const g=x.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.l,shoot.y+shoot.l*.4);g.addColorStop(0,'rgba(255,240,200,.9)');g.addColorStop(1,'rgba(255,240,200,0)');x.strokeStyle=g;x.lineWidth=1.2;x.beginPath();x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x-Math.min(shoot.l,160),shoot.y+Math.min(shoot.l,160)*.4);x.stroke();shoot.x+=10;shoot.y-=4;if(shoot.l>400)shoot=null}
+ requestAnimationFrame(loop)};requestAnimationFrame(loop);
+</script><script src="nav.js"></script></body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Вариант Е — Северный минимализм</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#dfe7ee;--wall:#f7f8f9;--ink:#1d2a36;--mute:#6b7885;--blue:#2c4a6b;--b1:#4d3a1d;--b2:#e6cf9c;--b3:#a88447;--b4:#2c2112}
+*{box-sizing:border-box}body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.7 'Golos Text',sans-serif}
+header{display:flex;align-items:center;padding:28px 64px}
+.logo{margin-right:auto;font:500 22px Lora;display:flex;align-items:center;gap:12px}
+.logo::before{content:"";width:10px;height:30px;background:var(--blue);border-radius:5px 5px 0 0}
+nav a{color:var(--ink);text-decoration:none;margin-left:32px;font-size:15px}
+nav a.on{color:var(--blue);font-weight:600}
+.hero{margin:0 64px;display:grid;grid-template-columns:5fr 7fr;gap:0;background:var(--sky);border-radius:4px;overflow:hidden;min-height:700px}
+.tx{padding:80px 60px;display:flex;flex-direction:column;justify-content:center}
+.k{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.08em}
+h1{font:400 72px/1.05 Lora;margin:20px 0 24px;letter-spacing:-.02em}
+h1 i{color:var(--blue)}
+.tx p{color:var(--mute);font-size:17px}
+.btns{display:flex;gap:12px;margin-top:30px}
+.btn{background:var(--blue);color:#fff;padding:15px 26px;text-decoration:none;font-weight:600;border-radius:3px}
+.btn.o{background:none;color:var(--blue);border:1.5px solid var(--blue)}
+.ph{background:url(../img/hram.webp) center 35%/cover;position:relative}
+.ph .badge{position:absolute;left:-1px;bottom:40px;background:var(--wall);padding:20px 26px;border-radius:0 4px 4px 0}
+.badge small{display:block;color:var(--mute);font-size:12px}.badge b{font:500 30px Lora;color:var(--blue)}
+.strip{margin:0 64px;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #d8dee4}
+.strip div{padding:28px 24px;border-right:1px solid #d8dee4}.strip div:last-child{border:0}
+.strip small{color:var(--mute);font-size:13px}.strip b{display:block;font:500 22px/1.3 Lora;margin-top:4px}
+.bells{padding:100px 64px;display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:center}
+.bells h2{font:400 54px/1.1 Lora;margin:14px 0 18px}
+.bells p{color:var(--mute)}
+.belfry{background:var(--sky);border-radius:4px;padding:0 30px 50px}
+[data-bells]{display:flex;justify-content:center;align-items:flex-start;gap:22px;border-top:8px solid var(--blue)}
+.bl{display:flex;flex-direction:column;align-items:center}.bl i{width:1.5px;background:var(--blue)}
+.row{display:flex;gap:10px;margin-top:28px}
+.row a{padding:12px 20px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;border-radius:3px}
+.row a:first-child{background:var(--blue);color:#fff}
+</style></head><body>
+<header><div class="logo">Троицкий храм</div><nav><a class="on" href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Приход</a><a href="#">Контакты</a></nav></header>
+<section class="hero">
+  <div class="tx"><div class="k">СЕЛО ТРОИЦА · ЛЮБИМСКИЙ РАЙОН</div><h1>Храм Живоначальной <i>Троицы</i></h1><p>Белый каменный храм под северным небом. Построен всем приходом в 1810 году, его колокольня видна из окрестных деревень.</p><div class="btns"><a class="btn" href="#">Летопись</a><a class="btn o" href="#">Как добраться</a></div></div>
+  <div class="ph"><div class="badge"><small>Построен</small><b>1810</b></div></div>
+</section>
+<div class="strip"><div><small>Ближайший праздник</small><b>19 декабря, Никола зимний</b></div><div><small>Главный праздник</small><b>День Святой Троицы</b></div><div><small>Настоятель</small><b>иеромонах Михаил (Савин)</b></div><div><small>Телефон</small><b>+7 903 825-06-29</b></div></div>
+<section class="bells"><div><div class="k">ЗВОННИЦА</div><h2>Голоса колокольни</h2><p>Семь колоколов, от маленьких дискантов до большого в 312 пудов. Нажмите на колокол, чтобы услышать его, или включите звон целиком.</p><div class="row"><a href="#">Красный звон</a><a href="#">Благовест</a><a href="#">Перебор</a></div></div>
+<div class="belfry"><div data-bells data-k="22"></div></div></section>
+<script src="bells.js"></script><script src="nav.js"></script></body></html>

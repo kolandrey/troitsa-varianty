@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Живой вариант 1 — Свеча</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--glow:1}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#070504;color:#f3e6cf;font:400 15px/1.7 Manrope,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.light{position:fixed;inset:0;pointer-events:none;background:radial-gradient(42% 60% at 70% 58%,rgba(255,170,70,calc(.16*var(--glow))),transparent 70%)}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;padding:30px 60px;z-index:3}
+.logo{margin-right:auto;font:400 24px 'Cormorant Garamond';letter-spacing:.04em}
+nav a{color:#c9b99c;text-decoration:none;margin-left:34px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.in{position:fixed;left:60px;top:50%;transform:translateY(-50%);z-index:3;max-width:640px}
+.k{font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:#c99a52;opacity:0;animation:up 1.6s .3s forwards}
+h1{font:300 104px/.95 'Cormorant Garamond';margin:22px 0 24px;letter-spacing:-.01em;
+  text-shadow:0 0 calc(30px*var(--glow)) rgba(255,180,90,.35),0 0 2px rgba(255,200,120,.3)}
+h1 span{display:inline-block;opacity:0;filter:blur(12px);animation:lit 2.2s forwards}
+h1 i{color:#e9b866;font-weight:300}
+p{font:300 italic 24px/1.5 'Cormorant Garamond';color:#cdbb9c;opacity:0;animation:up 1.6s 1.8s forwards;max-width:520px}
+.btns{display:flex;gap:16px;margin-top:34px;opacity:0;animation:up 1.6s 2.2s forwards}
+.btn{padding:16px 30px;border:1px solid rgba(233,184,102,.6);color:#f3e6cf;text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;transition:background .4s}
+.btn:first-child{background:linear-gradient(135deg,#f1cf8a,#c9913e);color:#1a1006;border:0}
+.facts{position:fixed;left:60px;right:42%;bottom:36px;z-index:3;display:flex;gap:60px;border-top:1px solid rgba(233,184,102,.2);padding-top:20px;opacity:0;animation:up 1.6s 2.6s forwards}
+.facts small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8d7c60}
+.facts b{font:400 22px 'Cormorant Garamond'}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes lit{to{opacity:1;filter:blur(0)}}
+@media(max-width:800px){.in{left:24px;right:24px;top:110px;transform:none}h1{font-size:64px}nav{display:none}header{padding:24px}.facts{display:none}}
+</style></head><body>
+<canvas id="c"></canvas><div class="light"></div>
+<header><div class="logo">Троицкий храм</div><nav><a href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Контакты</a></nav></header>
+<div class="in">
+  <div class="k">Село Троица · с 1810 года</div>
+  <h1 id="t">Храм Живоначальной <i>Троицы</i></h1>
+  <p>«Свет во тьме светит, и тьма не объяла его»</p>
+  <div class="btns"><a class="btn" href="#">Летопись храма</a><a class="btn" href="#">Как добраться</a></div>
+</div>
+<div class="facts"><div><small>Ближайший праздник</small><b>19 декабря · Никола зимний</b></div><div><small>Настоятель</small><b>иеромонах Михаил (Савин)</b></div><div><small>Телефон</small><b>+7 903 825-06-29</b></div></div>
+<script>
+// буквы заголовка «зажигаются»
+const t=document.getElementById('t');let d=.5;
+t.querySelectorAll('*').forEach(n=>n.dataset.k=1);
+const wrap=node=>{[...node.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(wd=>{if(!wd)return;if(/^\s+$/.test(wd)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('b');w.style.cssText='white-space:nowrap;font-weight:inherit';[...wd].forEach(c=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=(d+=.045)+'s';w.appendChild(s)});f.appendChild(w)});ch.replaceWith(f)}else wrap(ch)})};wrap(t);
+
+// свечи: главная + огоньки вдали (боке)
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,dpr;
+const rs=()=>{dpr=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
+const n=(t,s)=>Math.sin(t*1.7+s)*.5+Math.sin(t*3.1+s*2)*.3+Math.sin(t*7.3+s*3)*.2; // «шум»
+const bokeh=Array.from({length:26},(_,i)=>({x:Math.random(),y:.25+Math.random()*.55,r:6+Math.random()*22,s:Math.random()*9,a:.15+Math.random()*.35}));
+const smoke=[];
+const draw=ts=>{
+  const t=ts/1000;x.clearRect(0,0,W,H);
+  const mob=W<800, cx=mob?W*.5:W*.7, base=mob?H*.86:H*.72, sc=mob?.8:1;
+  // дальние огоньки
+  for(const b of bokeh){const fl=.75+.25*n(t*1.4,b.s);x.beginPath();const g=x.createRadialGradient(b.x*W,b.y*H,0,b.x*W,b.y*H,b.r);g.addColorStop(0,`rgba(255,190,100,${b.a*fl})`);g.addColorStop(1,'rgba(255,150,60,0)');x.fillStyle=g;x.arc(b.x*W,b.y*H,b.r,0,7);x.fill()}
+  const fl=n(t,0), sway=n(t*.8,4)*6*sc, h=(120+fl*10)*sc, w=26*sc;
+  document.documentElement.style.setProperty('--glow',(.85+fl*.15).toFixed(3));
+  // свет от пламени
+  let g=x.createRadialGradient(cx,base-h*.6,0,cx,base-h*.6,420*sc);g.addColorStop(0,`rgba(255,170,70,${.32+fl*.05})`);g.addColorStop(1,'rgba(255,120,30,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  // свеча (воск)
+  const cw=46*sc,ch=H-base+40;g=x.createLinearGradient(cx-cw/2,0,cx+cw/2,0);g.addColorStop(0,'#6b4a1f');g.addColorStop(.35,'#e9c78a');g.addColorStop(.6,'#c8984d');g.addColorStop(1,'#4a3013');
+  x.fillStyle=g;x.beginPath();x.moveTo(cx-cw/2,base+8*sc);x.quadraticCurveTo(cx,base-2*sc,cx+cw/2,base+8*sc);x.lineTo(cx+cw/2,base+ch);x.lineTo(cx-cw/2,base+ch);x.fill();
+  g=x.createRadialGradient(cx,base+4*sc,0,cx,base+4*sc,cw*.6);g.addColorStop(0,'rgba(255,220,150,.9)');g.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=g;x.beginPath();x.ellipse(cx,base+6*sc,cw*.5,8*sc,0,0,7);x.fill();
+  // фитиль
+  x.strokeStyle='#1a1008';x.lineWidth=3*sc;x.beginPath();x.moveTo(cx,base+4*sc);x.quadraticCurveTo(cx+2*sc,base-8*sc,cx+sway*.15,base-16*sc);x.stroke();
+  // пламя: слои
+  const tipX=cx+sway, tipY=base-16*sc-h, by=base-14*sc;
+  const flame=(sw,hh,col,blur)=>{x.save();x.shadowBlur=blur;x.shadowColor=col;x.fillStyle=col;x.beginPath();x.moveTo(cx,by+4*sc);
+    x.bezierCurveTo(cx-sw,by,cx-sw*1.05,by-hh*.45,cx+sway*.35,by-hh*.72);x.quadraticCurveTo(tipX,by-hh*.95,tipX,by-hh);
+    x.quadraticCurveTo(tipX,by-hh*.95,cx+sway*.35+1,by-hh*.72);x.bezierCurveTo(cx+sw*1.05,by-hh*.45,cx+sw,by,cx,by+4*sc);x.fill();x.restore()};
+  flame(w*1.15,h*1.02,'rgba(255,120,30,.45)',40*sc);
+  flame(w,h,'rgba(255,170,60,.85)',24*sc);
+  flame(w*.72,h*.8,'rgba(255,225,140,.95)',12*sc);
+  flame(w*.42,h*.5,'rgba(255,252,235,1)',8*sc);
+  g=x.createRadialGradient(cx,by-4*sc,0,cx,by-4*sc,w*.7);g.addColorStop(0,'rgba(90,130,255,.75)');g.addColorStop(1,'rgba(90,130,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,by-4*sc,w*.7,0,7);x.fill();
+  // дымок
+  if(Math.random()<.08)smoke.push({x:tipX,y:tipY,a:.12,r:3,vx:(Math.random()-.5)*.3});
+  for(let i=smoke.length-1;i>=0;i--){const s=smoke[i];s.y-=.9;s.x+=s.vx+Math.sin(s.y*.03)*.4;s.r+=.12;s.a-=.0012;if(s.a<=0){smoke.splice(i,1);continue}x.fillStyle=`rgba(200,190,175,${s.a})`;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
+  requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+</script><script src="nav.js"></script></body></html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Живой вариант 2 — Колокол</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(60% 80% at 72% 40%,#1d2a24 0%,#0b100e 60%,#060807 100%);color:#efe8da;font:400 15px/1.7 Manrope,sans-serif;overflow:hidden}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;padding:30px 60px;z-index:5}
+.logo{margin-right:auto;font:400 24px 'Cormorant Garamond'}
+nav a{color:#b9b19f;text-decoration:none;margin-left:34px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.in{position:fixed;left:60px;top:50%;transform:translateY(-50%);z-index:4;max-width:560px}
+.k{font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:#c9a35c}
+h1{font:300 96px/.95 'Cormorant Garamond';margin:22px 0 22px}
+h1 i{color:#d9b46a}
+p{color:#a9a393;font-size:17px;max-width:460px}
+.btns{display:flex;gap:14px;margin-top:32px}
+.btn{padding:16px 28px;border:1px solid rgba(217,180,106,.55);color:#efe8da;background:none;font:600 12px Manrope;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.f{background:linear-gradient(135deg,#f1d08e,#c08d3c);color:#14100a;border:0}
+.stage{position:fixed;right:6%;top:0;bottom:0;width:min(520px,40vw);display:flex;justify-content:center;cursor:pointer}
+.beam{position:absolute;top:0;width:6px;height:16vh;background:linear-gradient(#000,#5a4320)}
+.bell{position:absolute;top:16vh;width:min(420px,34vw);transform-origin:50% 0;animation:sway 4.2s ease-in-out infinite}
+.bell svg{width:100%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7))}
+.bell .tongue{transform-origin:50% 0;animation:tongue 4.2s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@keyframes tongue{0%,100%{rotate:5deg}50%{rotate:-5deg}}
+.bell.hit{animation:hit 1.6s cubic-bezier(.3,.7,.4,1)}
+@keyframes hit{15%{rotate:12deg}40%{rotate:-8deg}65%{rotate:4deg}85%{rotate:-2deg}100%{rotate:0}}
+.ring{position:fixed;border:1.5px solid rgba(232,196,120,.7);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:ring 3.6s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes ring{from{width:120px;height:60px;opacity:.9}to{width:1500px;height:750px;opacity:0;border-width:.5px}}
+.hint{position:absolute;bottom:60px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#8d856f;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.facts{position:fixed;left:60px;bottom:36px;display:flex;gap:56px;z-index:4}
+.facts small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7d7766}
+.facts b{font:400 22px 'Cormorant Garamond'}
+@media(max-width:900px){.stage{right:0;left:0;width:auto;opacity:.5}.bell{width:300px}.in{left:24px;right:24px}h1{font-size:60px}nav,.facts{display:none}header{padding:24px}}
+</style></head><body>
+<header><div class="logo">Троицкий храм</div><nav><a href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Контакты</a></nav></header>
+<div class="stage" id="stage">
+  <div class="beam"></div>
+  <div class="bell" id="bell"><svg viewBox="0 0 100 122"><defs>
+    <linearGradient id="bz" x1="0" x2="1"><stop offset="0" stop-color="#3d280b"/><stop offset=".22" stop-color="#9a6a24"/><stop offset=".38" stop-color="#f3d593"/><stop offset=".52" stop-color="#c38c34"/><stop offset=".8" stop-color="#6e4813"/><stop offset="1" stop-color="#2e1d06"/></linearGradient>
+    <linearGradient id="lip" x1="0" x2="1"><stop offset="0" stop-color="#4a300c"/><stop offset=".4" stop-color="#fbe2a6"/><stop offset="1" stop-color="#4a300c"/></linearGradient></defs>
+    <path d="M44 1h12v6H44zM41 6h18v7H41z" fill="#3d280b"/>
+    <g class="tongue"><line x1="50" y1="16" x2="50" y2="104" stroke="#241606" stroke-width="2"/><circle cx="50" cy="107" r="6" fill="#241606"/></g>
+    <path d="M50 12C31 13 26 38 24 66C23 82 18 92 5 101H95C82 92 77 82 76 66C74 38 69 13 50 12Z" fill="url(#bz)"/>
+    <path d="M4 100H96L94 104H6Z" fill="url(#lip)"/>
+    <path d="M28 40H72M27 46H73" stroke="#4a300c" stroke-width=".7" opacity=".6"/>
+    <path d="M25 80H75M24 84H76" stroke="#fbe2a6" stroke-width=".6" opacity=".45"/>
+    <text x="50" y="62" text-anchor="middle" font-family="Cormorant Garamond" font-size="3.4" fill="#5a3b10" opacity=".75" letter-spacing=".5">БЛАГОВЕСТИТЕ ДЕНЬ ОТ ДНЕ</text>
+  </svg></div>
+  <div class="hint">Нажмите на колокол</div>
+</div>
+<div class="in">
+  <div class="k">Село Троица · с 1810 года</div>
+  <h1>Храм Живоначальной <i>Троицы</i></h1>
+  <p>Большой колокол в 312 пудов отливали прямо на сельской площади. Прихожане бросали в расплав золото и серебро «от всего усердия и любящего сердца».</p>
+  <div class="btns"><button class="btn f" id="ringBtn">Ударить в колокол</button><a class="btn" href="#">Летопись храма</a></div>
+</div>
+<div class="facts"><div><small>Ближайший праздник</small><b>19 декабря · Никола зимний</b></div><div><small>Настоятель</small><b>иеромонах Михаил (Савин)</b></div></div>
+<script>
+const bell=document.getElementById('bell');
+const waveFrom=(big)=>{const r=bell.getBoundingClientRect();const e=document.createElement('div');e.className='ring';e.style.left=r.left+r.width/2+'px';e.style.top=r.bottom-20+'px';if(!big)e.style.borderColor='rgba(232,196,120,.28)';document.body.appendChild(e);setTimeout(()=>e.remove(),3700)};
+// тихие волны в такт качанию
+setInterval(()=>waveFrom(false),2100);
+let ac;const strike=()=>{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,f=110;
+  const out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);
+  const rev=ac.createConvolver(),len=ac.sampleRate*4,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}rev.buffer=ir;const wet=ac.createGain();wet.gain.value=.35;rev.connect(wet);wet.connect(ac.destination);out.connect(rev);
+  [[.5,.5,11],[1,.8,9],[1.19,.5,7],[1.5,.25,5],[2,.6,5],[2.52,.3,3],[3.01,.18,2.2],[4.07,.08,1.4]].forEach(([r,a,l])=>{for(const det of [0,.7]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*r+det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*(det?.4:1)*.4,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+l);o.connect(g);g.connect(out);o.start(t);o.stop(t+l)}});
+  bell.classList.remove('hit');void bell.offsetWidth;bell.classList.add('hit');setTimeout(()=>bell.classList.remove('hit'),1600);
+  waveFrom(true);setTimeout(()=>waveFrom(true),350);setTimeout(()=>waveFrom(true),800);
+};
+document.getElementById('stage').onclick=strike;document.getElementById('ringBtn').onclick=strike;
+</script><script src="nav.js"></script></body></html>

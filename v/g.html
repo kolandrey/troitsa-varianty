@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Вариант Ж — Лазурь и золото</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--az:#0f2a5c;--az2:#081a3d;--gold:#e0b45e;--gold2:#f7dc9a;--b1:#6b4512;--b2:#f7dc9a;--b3:#c9932f;--b4:#3a2508}
+*{box-sizing:border-box}body{margin:0;background:var(--az2);color:#eef2fb;font:500 15px/1.7 Manrope,sans-serif}
+.sky{position:relative;background:radial-gradient(70% 90% at 50% 0%,#1d4a9c 0%,var(--az) 45%,var(--az2) 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 20px 30px,var(--gold2),transparent),radial-gradient(1px 1px at 120px 80px,#fff,transparent),radial-gradient(1.6px 1.6px at 200px 160px,var(--gold),transparent);background-size:240px 200px;opacity:.55}
+header{position:relative;display:flex;align-items:center;padding:26px 60px}
+.logo{margin-right:auto;font:700 24px 'Cormorant SC';color:var(--gold2);letter-spacing:.06em}
+nav a{color:#dbe3f5;text-decoration:none;margin-left:30px;font:600 17px 'Cormorant SC';letter-spacing:.08em}
+.hero{position:relative;text-align:center;padding:50px 60px 0}
+.k{font-size:12px;letter-spacing:.34em;color:var(--gold)}
+h1{font:600 104px/1 'Cormorant SC';margin:16px 0 6px;color:var(--gold2);letter-spacing:.02em;text-shadow:0 0 40px rgba(224,180,94,.35)}
+.sub{font:italic 400 28px 'Cormorant Garamond';color:#c9d4ee}
+.arch{width:440px;height:520px;margin:46px auto -120px;border-radius:220px 220px 0 0;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 10px rgba(224,180,94,.12),0 40px 80px rgba(0,0,0,.5);position:relative;z-index:2}
+.arch img{width:100%;height:100%;object-fit:cover}
+.info{background:#f5eedf;color:#1b2440;padding:170px 60px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.info small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a6a2c}
+.info b{font:500 26px/1.3 'Cormorant Garamond'}
+.btns{grid-column:1/-1;display:flex;gap:14px;justify-content:center}
+.btn{padding:15px 30px;background:var(--az);color:var(--gold2);text-decoration:none;font:600 18px 'Cormorant SC';letter-spacing:.08em;border-radius:2px}
+.btn.o{background:none;border:1.5px solid var(--az);color:var(--az)}
+.bells{padding:100px 60px;text-align:center;background:radial-gradient(60% 80% at 50% 30%,#163a7a,var(--az2))}
+.bells h2{font:600 64px 'Cormorant SC';color:var(--gold2);margin:12px 0 8px}
+.bells p{color:#b9c6e3;max-width:540px;margin:0 auto 54px}
+.beam{height:10px;max-width:880px;margin:0 auto;background:linear-gradient(180deg,var(--gold2),#9a6c22)}
+[data-bells]{display:flex;justify-content:center;align-items:flex-start;gap:22px}
+.bl{display:flex;flex-direction:column;align-items:center}.bl i{width:2px;background:var(--gold)}
+.bl svg{filter:drop-shadow(0 0 18px rgba(247,220,154,.25)) drop-shadow(0 16px 18px rgba(0,0,0,.6))}
+.row{display:flex;gap:14px;justify-content:center;margin-top:54px}
+.row a{padding:13px 26px;border:1.5px solid var(--gold);color:var(--gold2);text-decoration:none;font:600 18px 'Cormorant SC';letter-spacing:.06em}
+.row a:first-child{background:var(--gold);color:var(--az2)}
+</style></head><body>
+<div class="sky"><div class="stars"></div>
+<header><div class="logo">✥ Троицкий храм</div><nav><a href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Приход</a><a href="#">Контакты</a></nav></header>
+<section class="hero"><div class="k">СЕЛО ТРОИЦА · С 1810 ГОДА</div><h1>Троицкий храм</h1><div class="sub">во имя Святой Живоначальной Троицы</div>
+<div class="arch"><img src="../img/hram.webp" alt=""></div></section></div>
+<section class="info"><div><small>Ближайший праздник</small><b>19 декабря<br>Никола зимний</b></div><div><small>Настоятель</small><b>иеромонах<br>Михаил (Савин)</b></div><div><small>Телефон</small><b>+7 903<br>825-06-29</b></div>
+<div class="btns"><a class="btn" href="#">Летопись храма</a><a class="btn o" href="#">Как добраться</a></div></section>
+<section class="bells"><div class="k">ЗВОННИЦА</div><h2>Колокола Троицы</h2><p>Семь колоколов, большой в 312 пудов 18 фунтов. Коснитесь колокола, чтобы услышать его голос.</p>
+<div class="beam"></div><div data-bells data-k="24"></div><div class="row"><a href="#">Красный звон</a><a href="#">Благовест</a><a href="#">Перебор</a></div></section>
+<script src="bells.js"></script><script src="nav.js"></script></body></html>

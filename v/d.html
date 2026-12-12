@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Вариант Г — Кинематограф</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--b1:#5c3d12;--b2:#f0d08e;--b3:#b07c2a;--b4:#2e1e08}
+*{box-sizing:border-box}body{margin:0;background:#07090b;color:#fff;font:400 15px/1.6 Inter,sans-serif}
+.hero{position:relative;height:900px;overflow:hidden;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:-4%;background:url(../img/hram.webp) center 30%/cover;filter:blur(2px) brightness(.55) saturate(.8);transform:scale(1.08)}
+.hero .bg2{position:absolute;right:8%;top:120px;width:430px;height:600px;background:url(../img/hram.webp) center/cover;box-shadow:0 40px 100px rgba(0,0,0,.7);filter:saturate(.85)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,11,.5),transparent 30%,transparent 55%,#07090b),linear-gradient(90deg,rgba(7,9,11,.85),transparent 60%)}
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:32px 64px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+header b{font:600 18px 'Playfair Display';letter-spacing:.04em;text-transform:none}
+header nav a{color:#fff;opacity:.8;text-decoration:none;margin-left:36px}
+.glass{padding:10px 18px;border:1px solid rgba(255,255,255,.3);border-radius:999px;backdrop-filter:blur(12px);background:rgba(255,255,255,.08)}
+.in{position:relative;z-index:2;padding:0 64px 90px;max-width:900px}
+.num{font:400 14px Inter;letter-spacing:.4em;color:#d9b46a}
+h1{font:400 110px/0.95 'Playfair Display';margin:18px 0 26px;letter-spacing:-.02em}
+h1 i{color:#d9b46a}
+.in p{font-size:18px;color:#c9cdd1;max-width:520px}
+.btns{display:flex;gap:14px;margin-top:34px}
+.btn{padding:16px 28px;border-radius:999px;background:#fff;color:#07090b;font-weight:600;text-decoration:none}
+.btn.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px)}
+.side{position:absolute;z-index:2;right:64px;bottom:90px;display:flex;gap:14px}
+.side div{width:200px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px)}
+.side small{color:#9aa1a8;font-size:12px}.side b{display:block;font:400 22px/1.2 'Playfair Display';margin-top:4px}
+.bells{position:relative;padding:120px 64px;text-align:center;background:radial-gradient(40% 60% at 50% 45%,rgba(217,180,106,.18),transparent 70%)}
+.bells h2{font:400 72px 'Playfair Display';margin:14px 0 10px}
+.bells h2 i{color:#d9b46a}
+.bells p{color:#9aa1a8;max-width:520px;margin:0 auto 60px}
+[data-bells]{display:flex;justify-content:center;align-items:flex-start;gap:26px;border-top:1px solid rgba(217,180,106,.5);max-width:900px;margin:0 auto}
+.bl{display:flex;flex-direction:column;align-items:center}.bl i{width:1px;background:rgba(217,180,106,.6)}
+.bl svg{filter:drop-shadow(0 0 30px rgba(217,180,106,.25)) drop-shadow(0 20px 20px rgba(0,0,0,.8))}
+.row{display:flex;gap:12px;justify-content:center;margin-top:60px}
+.row a{padding:14px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-weight:500}
+.row a:first-child{background:#d9b46a;color:#07090b;border:0}
+</style></head><body>
+<section class="hero"><div class="bg"></div><div class="bg2"></div>
+<header><b>Троицкий храм</b><nav><a href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Приход</a><a class="glass" href="#">Контакты</a></nav></header>
+<div class="in"><div class="num">— 1810 · СЕЛО ТРОИЦА</div><h1>Двести лет<br>над <i>Закулжьем</i></h1><p>Храм Живоначальной Троицы. Его строили всем приходом: мужчины и женщины, старые и юные, даже дети.</p>
+<div class="btns"><a class="btn" href="#">Летопись храма</a><a class="btn g" href="#">▶ Послушать звон</a></div></div>
+<div class="side"><div><small>Ближайший праздник</small><b>Никола зимний<br>19 декабря</b></div><div><small>До праздника</small><b>6 дней 18 ч</b></div></div>
+</section>
+<section class="bells"><div class="num">ЗВОННИЦА</div><h2>Семь <i>голосов</i></h2><p>Большой колокол в 312 пудов отливали прямо на сельской площади. Коснитесь колокола.</p>
+<div data-bells data-k="25"></div><div class="row"><a href="#">Красный звон</a><a href="#">Благовест</a><a href="#">Перебор</a></div></section>
+<script src="bells.js"></script><script src="nav.js"></script></body></html>

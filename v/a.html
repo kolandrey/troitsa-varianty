@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Вариант А — Строгий премиум</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --ivory:#f3eee5; --ink:#1c1b19; --mute:#7a746a; --gold:#b48a45; --b1:#5c3d12; --b2:#e9c98a; --b3:#a9782c; --b4:#3d280b; }
+*{box-sizing:border-box} body{margin:0;background:var(--ivory);color:var(--ink);font:400 15px/1.7 Manrope,sans-serif}
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:48px;padding:30px 56px;z-index:2}
+.logo{font:500 13px Manrope;letter-spacing:.32em;text-transform:uppercase;margin-right:auto}
+.logo b{display:block;font:400 26px/1 'Cormorant Garamond';letter-spacing:.04em;text-transform:none;margin-bottom:4px}
+nav a{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-left:34px}
+nav a.on{border-bottom:1px solid #fff;padding-bottom:4px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:820px}
+.hero .tx{padding:210px 56px 60px;display:flex;flex-direction:column}
+.over{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px}
+.over::before{content:"";width:56px;height:1px;background:var(--gold)}
+h1{font:300 96px/0.98 'Cormorant Garamond';margin:28px 0 30px;letter-spacing:-.01em}
+h1 i{font-weight:300;color:var(--gold)}
+.lead{max-width:470px;color:#4b4740;font-size:16px}
+.facts{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d8cfbf;padding-top:26px;gap:24px}
+.facts small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.facts b{font:400 22px/1.2 'Cormorant Garamond'}
+.ph{position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.05);transform:scale(1.06)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,238,229,.35),transparent 30%)}
+.ph .cap{position:absolute;right:30px;bottom:30px;z-index:1;color:#fff;font:italic 300 22px 'Cormorant Garamond';text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.btns{display:flex;gap:16px;margin-top:40px}
+.btn{padding:17px 30px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--ivory);background:var(--ink)}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+.bells{background:#1b1a17;color:#ece5d8;padding:110px 56px 120px;text-align:center}
+.bells h2{font:300 64px/1 'Cormorant Garamond';margin:22px 0 16px}
+.bells p{color:#a39b8c;max-width:560px;margin:0 auto 60px}
+.bells .over{justify-content:center}.bells .over::after{content:"";width:56px;height:1px;background:var(--gold)}
+.beam{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);max-width:860px;margin:0 auto}
+[data-bells]{display:flex;justify-content:center;align-items:flex-start;gap:22px}
+.bl{display:flex;flex-direction:column;align-items:center}.bl i{width:1px;background:#8a7550}
+.bl svg{filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+.row{display:flex;gap:16px;justify-content:center;margin-top:56px}
+.row a{border:1px solid #6b5f4a;color:#ece5d8;padding:15px 28px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+.row a:first-child{border-color:var(--gold);color:var(--gold)}
+blockquote{font:italic 300 26px/1.5 'Cormorant Garamond';max-width:760px;margin:70px auto 0;color:#d8cfbf}
+</style></head><body>
+<header><div class="logo"><b>Троицкий храм</b>село Троица</div>
+<nav><a class="on" href="#">Храм</a><a href="#">Летопись</a><a href="#">Звонница</a><a href="#">Приход</a><a href="#">Контакты</a></nav></header>
+<section class="hero">
+  <div class="tx">
+    <div class="over">Любимский район · с 1810 года</div>
+    <h1>Храм Живоначальной <i>Троицы</i></h1>
+    <p class="lead">Каменный храм в селе Троица-Закулжье, построенный всем приходом в 1810 году на месте древнего деревянного храма Введения.</p>
+    <div class="btns"><a class="btn" href="#">Летопись храма</a><a class="btn o" href="#">Как добраться</a></div>
+    <div class="facts"><div><small>Ближайший праздник</small><b>19 декабря<br>Никола зимний</b></div><div><small>Настоятель</small><b>иеромонах<br>Михаил (Савин)</b></div><div><small>Телефон</small><b>+7 903<br>825-06-29</b></div></div>
+  </div>
+  <div class="ph"><img src="../img/hram.webp" alt=""><div class="cap">Колокольня Троицкого храма</div></div>
+</section>
+<section class="bells">
+  <div class="over">Звонница</div>
+  <h2>Семь колоколов Троицы</h2>
+  <p>Большой колокол в 312 пудов отливали прямо на сельской площади. Нажмите на колокол, чтобы услышать его голос.</p>
+  <div class="beam"></div><div data-bells data-k="24"></div>
+  <div class="row"><a href="#">Красный звон</a><a href="#">Благовест</a><a href="#">Перебор</a></div>
+  <blockquote>«…и первый звук его вырвался и огласил вселенную»</blockquote>
+</section>
+<script src="bells.js"></script>
+<script src="nav.js"></script></body></html>
