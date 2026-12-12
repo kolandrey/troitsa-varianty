@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Строгий логотип Троицкого храма — варианты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=PT+Serif:wght@400;700&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --g: #11752a; --gd: #0b4f1c; --gold: #c99a2e; --gl: #e6c46a; --paper: #f7f6ee; --ink: #183d1e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.6 Manrope, system-ui, sans-serif; }
+  header { padding: 40px 24px 10px; text-align: center; }
+  h1 { font: 700 34px/1.2 "PT Serif", serif; margin: 0 0 8px; }
+  header p { margin: 0 auto; max-width: 640px; color: #4a5d4c; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; padding: 30px 24px 60px; max-width: 1400px; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid rgba(24,61,30,.15); padding: 26px 22px 20px; text-align: center; }
+  .card svg { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto 18px; }
+  .card h2 { font: 700 20px "PT Serif", serif; margin: 0 0 4px; }
+  .card p { margin: 0; font-size: 14px; color: #4a5d4c; }
+  .card.wide { grid-column: span 2; }
+  .card.wide > svg { max-width: 560px; }
+  .minis { display: flex; justify-content: center; gap: 14px; align-items: center; margin-top: 16px; }
+  .minis svg { width: 64px; margin: 0; }
+  .minis svg.s { width: 32px; }
+  .minis .dark { background: var(--gd); padding: 8px; border-radius: 8px; }
+  .no { font: 700 13px Manrope; letter-spacing: .1em; color: var(--gold); text-transform: uppercase; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Строгий логотип Троицкого храма</h1>
+  <p>Цвета и мотивы — с нынешнего логотипа: троицкая зелень, золото, купола с крестами, вязь. Без картинки неба — чтобы чётко смотрелось и на аватарке, и на печати, и на вывеске. Под каждым вариантом — как он выглядит маленьким.</p>
+</header>
+<main class="grid" id="grid"></main>
+
+<script>
+/* ---------- детали ---------- */
+// восьмиконечный крест: x — центр, y — верх, h — высота
+function cross(x, y, h, color, sw) {
+  const w = h * .62, s = sw || h * .09;
+  return `<g stroke="${color}" stroke-width="${s}" stroke-linecap="butt" fill="none">
+    <line x1="${x}" y1="${y}" x2="${x}" y2="${y + h}"/>
+    <line x1="${x - w * .3}" y1="${y + h * .14}" x2="${x + w * .3}" y2="${y + h * .14}"/>
+    <line x1="${x - w / 2}" y1="${y + h * .33}" x2="${x + w / 2}" y2="${y + h * .33}"/>
+    <line x1="${x - w * .3}" y1="${y + h * .78}" x2="${x + w * .3}" y2="${y + h * .62}"/></g>`;
+}
+// луковичная глава на барабане: cx — центр, base — низ главы, w — ширина, h — высота
+function onion(cx, base, w, h, fill, stroke, sw) {
+  const d = `M${cx - w * .3},${base} C${cx - w * .62},${base - h * .28} ${cx - w * .5},${base - h * .62} ${cx},${base - h}
+             C${cx + w * .5},${base - h * .62} ${cx + w * .62},${base - h * .28} ${cx + w * .3},${base} Z`;
+  return `<path d="${d}" fill="${fill}" ${stroke ? `stroke="${stroke}" stroke-width="${sw}"` : ''} stroke-linejoin="round"/>`;
+}
+function dome(cx, base, w, h, drumH, fill, crossColor, stroke, sw) {
+  return `${onion(cx, base, w, h, fill, stroke, sw)}
+    <rect x="${cx - w * .3}" y="${base}" width="${w * .6}" height="${drumH}" fill="${fill}" ${stroke ? `stroke="${stroke}" stroke-width="${sw}"` : ''}/>
+    ${cross(cx, base - h - h * .62, h * .62, crossColor, Math.max(1.6, w * .055))}`;
+}
+// силуэт храма по старой фотографии: колокольня со шпилем слева, четверик с пятью главами справа
+function church(x, y, s, fill, crossColor) {
+  const u = v => v * s;
+  return `<g transform="translate(${x},${y})" fill="${fill}">
+    <!-- колокольня -->
+    <rect x="${u(0)}" y="${u(60)}" width="${u(34)}" height="${u(60)}"/>
+    <rect x="${u(3)}" y="${u(34)}" width="${u(28)}" height="${u(28)}"/>
+    <rect x="${u(6)}" y="${u(16)}" width="${u(22)}" height="${u(20)}"/>
+    <path d="M${u(6)},${u(16)} L${u(17)},${u(6)} L${u(28)},${u(16)} Z"/>
+    <path d="M${u(15.6)},${u(7)} L${u(17)},${u(-30)} L${u(18.4)},${u(7)} Z"/>
+    ${cross(u(17), u(-44), u(15), crossColor, u(1.6))}
+    <!-- трапезная -->
+    <rect x="${u(34)}" y="${u(84)}" width="${u(30)}" height="${u(36)}"/>
+    <path d="M${u(34)},${u(84)} L${u(64)},${u(76)} L${u(64)},${u(84)} Z"/>
+    <!-- четверик -->
+    <rect x="${u(64)}" y="${u(62)}" width="${u(58)}" height="${u(58)}"/>
+    <path d="M${u(60)},${u(62)} L${u(93)},${u(50)} L${u(126)},${u(62)} Z"/>
+    ${dome(u(93), u(30), u(24), u(26), u(20), fill, crossColor)}
+    ${dome(u(72), u(42), u(13), u(15), u(10), fill, crossColor)}
+    ${dome(u(114), u(42), u(13), u(15), u(10), fill, crossColor)}
+    <!-- апсида -->
+    <path d="M${u(122)},${u(76)} h${u(12)} a${u(10)},${u(10)} 0 0 1 ${u(10)},${u(10)} v${u(34)} h${u(-22)} Z"/>
+  </g>`;
+}
+const ringText = (id, r, cx, cy, flip) => flip
+  ? `<path id="${id}" d="M${cx - r},${cy} A${r},${r} 0 0 0 ${cx + r},${cy}"/>`
+  : `<path id="${id}" d="M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}"/>`;
+
+/* ---------- варианты ---------- */
+const V = [];
+
+// 1. Печать: зелёный круг, двойное золотое кольцо, надпись по кругу, силуэт храма
+V.push({ name: 'Печать', note: 'Как церковная печать: надпись по кругу, в центре силуэт нашего храма со старой фотографии.', svg: (id) => `
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>${ringText(id + 't', 148, 200, 200)}${ringText(id + 'b', 162, 200, 200, true)}</defs>
+  <circle cx="200" cy="200" r="196" fill="${'#0f5a20'}"/>
+  <circle cx="200" cy="200" r="188" fill="none" stroke="#c99a2e" stroke-width="5"/>
+  <circle cx="200" cy="200" r="120" fill="none" stroke="#c99a2e" stroke-width="2.5"/>
+  <circle cx="200" cy="200" r="114" fill="#f7f3e3"/>
+  <text font-family="Ruslan Display" font-size="30" fill="#f3dc8e" letter-spacing="3"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">ТРОИЦКИЙ ХРАМ</textPath></text>
+  <text font-family="PT Serif" font-weight="700" font-size="19" fill="#f3dc8e" letter-spacing="4"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">СЕЛО ТРОИЦА · 1810</textPath></text>
+  <circle cx="58" cy="200" r="4" fill="#c99a2e"/><circle cx="342" cy="200" r="4" fill="#c99a2e"/>
+  ${church(118, 140, 1.12, '#11752a', '#c99a2e')}
+  <line x1="104" y1="275" x2="296" y2="275" stroke="#11752a" stroke-width="3"/>
+</svg>` });
+
+// 2. Три главы: символ Троицы, вязь под ними
+V.push({ name: 'Три главы', note: 'Три купола — образ Святой Троицы, как на нынешнем логотипе, но строго и без фона. Ниже — вязь.', svg: () => `
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="200" cy="200" r="196" fill="#fff"/>
+  <circle cx="200" cy="200" r="190" fill="none" stroke="#11752a" stroke-width="8"/>
+  <circle cx="200" cy="200" r="181" fill="none" stroke="#c99a2e" stroke-width="2.5"/>
+  ${dome(200, 168, 66, 70, 26, '#11752a', '#c99a2e')}
+  ${dome(128, 182, 46, 50, 16, '#11752a', '#c99a2e')}
+  ${dome(272, 182, 46, 50, 16, '#11752a', '#c99a2e')}
+  <rect x="96" y="194" width="208" height="6" fill="#11752a"/>
+  <text x="200" y="262" text-anchor="middle" font-family="Ruslan Display" font-size="50" fill="#11752a">ТРОИЦКИЙ</text>
+  <text x="200" y="300" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="22" fill="#183d1e" letter-spacing="5">ХРАМ В ТРОИЦЕ</text>
+  <line x1="130" y1="320" x2="270" y2="320" stroke="#c99a2e" stroke-width="2"/>
+  <text x="200" y="345" text-anchor="middle" font-family="PT Serif" font-size="17" fill="#c99a2e" letter-spacing="4">1810</text>
+</svg>` });
+
+// 3. Золото на зелени: главы и крест золотом, круг зелёный — для аватарки и вывески
+V.push({ name: 'Золото на зелени', note: 'Тот же знак, вывороткой: золото на троицкой зелени. Лучше всего читается в маленьком размере — для аватарки бота и иконки сайта.', svg: () => `
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="200" cy="200" r="196" fill="#11752a"/>
+  <circle cx="200" cy="200" r="184" fill="none" stroke="#e6c46a" stroke-width="3"/>
+  ${dome(200, 176, 80, 86, 30, '#e6c46a', '#e6c46a')}
+  ${dome(116, 192, 54, 60, 18, '#e6c46a', '#e6c46a')}
+  ${dome(284, 192, 54, 60, 18, '#e6c46a', '#e6c46a')}
+  <rect x="80" y="206" width="240" height="7" fill="#e6c46a"/>
+  <text x="200" y="274" text-anchor="middle" font-family="Ruslan Display" font-size="47" fill="#fff">ТРОИЦКИЙ</text>
+  <text x="200" y="316" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="22" fill="#e6c46a" letter-spacing="5">ХРАМ В ТРОИЦЕ</text>
+</svg>` });
+
+// 4. Строчный знак для шапки сайта и бланков: знак слева, надпись справа
+V.push({ name: 'Знак и надпись в строку', note: 'Для шапки сайта, бланков и вывески: маленькая эмблема с тремя главами и надпись рядом.', wide: true, svg: () => `
+<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="92" fill="#11752a"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#e6c46a" stroke-width="2"/>
+  ${dome(100, 96, 40, 44, 16, '#e6c46a', '#e6c46a')}
+  ${dome(58, 104, 27, 30, 10, '#e6c46a', '#e6c46a')}
+  ${dome(142, 104, 27, 30, 10, '#e6c46a', '#e6c46a')}
+  <rect x="40" y="114" width="120" height="4" fill="#e6c46a"/>
+  <text x="100" y="150" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="15" fill="#fff" letter-spacing="3">1810</text>
+  <text x="214" y="104" font-family="Ruslan Display" font-size="52" fill="#11752a">ТРОИЦКИЙ</text>
+  <line x1="216" y1="122" x2="540" y2="122" stroke="#c99a2e" stroke-width="2"/>
+  <text x="216" y="152" font-family="PT Serif" font-weight="700" font-size="22" fill="#183d1e" letter-spacing="4.5">ХРАМ В СЕЛЕ ТРОИЦА</text>
+</svg>` });
+
+const grid = document.getElementById('grid');
+V.forEach((v, i) => {
+  const big = v.svg('v' + i);
+  const el = document.createElement('section'); el.className = 'card' + (v.wide ? ' wide' : '');
+  el.innerHTML = `<div class="no">Вариант ${i + 1}</div>${big}<h2>${v.name}</h2><p>${v.note}</p>
+    ${v.wide ? `<div class="minis">${v.svg('m' + i).replace('<svg', '<svg style="width:220px"')}</div>` : `<div class="minis">${v.svg('m' + i)}${v.svg('s' + i).replace('<svg', '<svg class="s"')}</div>`}`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>
