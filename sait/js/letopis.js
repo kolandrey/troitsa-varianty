@@ -42,7 +42,7 @@
   $('#fsMinus').onclick = () => { rs = Math.max(.8, +(rs - .1).toFixed(1)); applyRs(); };
   applyRs();
   const th = $('#theme');
-  const setNight = on => { body.classList.toggle('night', on); th.setAttribute('aria-pressed', on); th.innerHTML = on ? '<svg viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'; store('night', on ? '1' : ''); document.querySelector('meta[name=theme-color]').content = on ? '#151a14' : '#f4efe4'; };
+  const setNight = on => { body.classList.toggle('night', on); th.setAttribute('aria-pressed', on); th.innerHTML = on ? '<svg viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'; store('night', on ? '1' : ''); document.querySelector('meta[name=theme-color]').content = on ? '#151a14' : '#11752a'; };
   setNight(!!store('night'));
   th.onclick = () => setNight(!body.classList.contains('night'));
 })();

@@ -1,16 +1,16 @@
 /* ============ Помощник прихода (чат) и форма обращения ============ */
 .chat-fab { position: fixed; right: 18px; bottom: 18px; z-index: 150; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border: 0; cursor: pointer;
-  background: var(--acc); color: #fff; font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; box-shadow: 0 14px 30px -12px rgba(120,50,20,.6);
+  background: var(--acc); color: #fff; font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; box-shadow: 0 14px 30px -12px rgba(11,90,28,.55);
   transition: transform .3s, background .25s; animation: fabIn .6s 1.2s both; }
 .chat-fab:hover { background: var(--acc-d); transform: translateY(-2px); }
 .chat-fab svg { width: 22px; height: 22px; }
-.chat-fab::after { content: ""; position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: #7d9a72; border: 2px solid var(--paper); }
+.chat-fab::after { content: ""; position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid var(--paper); }
 @keyframes fabIn { from { transform: translateY(30px); opacity: 0; } }
 body.chat-open .chat-fab { opacity: 0; pointer-events: none; }
 .to-top { bottom: 84px !important; }
 
 .chat { position: fixed; right: 18px; bottom: 18px; z-index: 160; width: min(400px, calc(100vw - 24px)); height: min(640px, calc(100dvh - 36px));
-  display: flex; flex-direction: column; background: var(--paper); border: 2px solid var(--ink); box-shadow: 0 30px 60px -20px rgba(45,58,44,.55);
+  display: flex; flex-direction: column; background: var(--paper); border: 2px solid var(--ink); box-shadow: 0 30px 60px -20px rgba(24,61,30,.55);
   transform: translateY(20px) scale(.98); opacity: 0; visibility: hidden; transition: transform .3s, opacity .3s, visibility .3s; }
 body.chat-open .chat { transform: none; opacity: 1; visibility: visible; }
 .chat-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 2px solid var(--ink); background: var(--band); }
